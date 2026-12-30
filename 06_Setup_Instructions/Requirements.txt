@@ -1,0 +1,5 @@
+Python version: follow backend project configuration
+Node.js and npm: follow frontend package configuration
+Git
+PostgreSQL-compatible database (Neon or local PostgreSQL)
+Optional: Docker for local supporting services
