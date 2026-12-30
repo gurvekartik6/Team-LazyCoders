@@ -1,0 +1,53 @@
+services:
+  - type: web
+    name: jansahayak-api
+    runtime: python
+    plan: free
+    autoDeployTrigger: checksPass
+    region: singapore
+
+    buildCommand: python scripts/install_dependencies.py --profile semantic --require-lock
+
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT --no-access-log
+
+    healthCheckPath: /api/v1/health/live
+
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.0
+
+      - key: ENVIRONMENT
+        value: production
+
+      - key: DEBUG
+        value: "false"
+
+      - key: LOG_LEVEL
+        value: INFO
+      - key: DATABASE_SSL
+        value: verify-full
+      - key: DATABASE_URL
+        sync: false
+      - key: OIDC_ISSUER
+        sync: false
+      - key: OIDC_AUDIENCE
+        sync: false
+      - key: OIDC_JWKS_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false
+      - key: DEVOPS_SCRAPE_TOKEN
+        sync: false
+
+      - key: AI_MULTI_PROVIDER_ENABLED
+        value: "true"
+      - key: AI_PROVIDER_ORDER
+        value: groq,gemini,openrouter
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: qwen/qwen3.8-27b
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: qwen/qwen3-next-80b-a3b-instruct:free
