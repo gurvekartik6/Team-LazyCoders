@@ -1,5 +1,60 @@
-Python version: follow backend project configuration
-Node.js and npm: follow frontend package configuration
-Git
-PostgreSQL-compatible database (Neon or local PostgreSQL)
-Optional: Docker for local supporting services
+# JanSahayak AI — Python requirements
+#
+# These dependencies mirror the project's pyproject.toml.
+# Install from the project root (the directory containing pyproject.toml):
+#   python -m pip install -r 06_Setup_Instructions/Requirements.txt
+#
+# Python: >=3.11
+
+# API server and HTTP
+httpx>=0.27,<1.0
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+python-multipart>=0.0.20,<1.0
+
+# Configuration and data validation
+pydantic-settings>=2.0,<3.0
+
+# PostgreSQL, ORM and migrations
+sqlalchemy[asyncio]>=2.0,<3.0
+asyncpg>=0.29,<1.0
+alembic>=1.13,<2.0
+psycopg[binary]>=3.2,<4
+
+# Authentication, certificates and webhook verification
+PyJWT[crypto]>=2.10,<3.0
+certifi>=2025.1.31
+svix>=1.45,<2
+
+# Cloud/object storage and communications
+boto3>=1.35,<2.0
+twilio>=9,<10
+
+# AI agent orchestration and observability
+langgraph>=0.2,<2
+langgraph-checkpoint-postgres>=2,<4
+langfuse>=4.7.0,<5
+
+# Telemetry
+opentelemetry-sdk>=1.31,<2
+opentelemetry-exporter-otlp-proto-http>=1.31,<2
+
+# Image and voice/audio support
+Pillow>=13.0.0,<14.0
+espeakng-loader==0.2.4
+audioop-lts==0.2.2; python_version >= "3.13"
+
+# Development, linting and automated tests
+pytest>=8.0,<10.0
+pytest-asyncio>=0.25,<2.0
+ruff>=0.6,<1.0
+
+# Optional: semantic retrieval / local sentence-transformer embeddings.
+# This dependency is large; install it only when that feature is required:
+# sentence-transformers>=3.4,<6
+
+# Frontend dependencies are managed separately by:
+# 01_Source_Code/Frontend/package.json and package-lock.json
+
+
+# pip install -r 06_Setup_Instructions/Requirements.txt
